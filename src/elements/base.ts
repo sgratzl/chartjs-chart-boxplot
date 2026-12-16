@@ -389,12 +389,12 @@ export class StatsBase<T extends IStatsBaseProps & { mean?: number }, O extends 
    */
   _getHitBounds(useFinalPosition?: boolean): { left: number; top: number; right: number; bottom: number } {
     const padding = this.options.hitPadding;
-    const b = this._getBounds(useFinalPosition);
+    const { left, top, right, bottom } = this._getBounds(useFinalPosition);
     return {
-      left: b.left - padding,
-      top: b.top - padding,
-      right: b.right + padding,
-      bottom: b.bottom + padding,
+      left: Math.min(left, right) - padding,
+      top: Math.min(top, bottom) - padding,
+      right: Math.max(left, right) + padding,
+      bottom: Math.max(top, bottom) + padding,
     };
   }
 
